@@ -181,11 +181,6 @@ async function handleGenerateButtonClick(postElement) {
       }
     );
 
-    // Open popup
-    // Note: We can't directly open the popup from content script,
-    // so we'll tell the background script to notify the popup
-    opening = true;
-
   } catch (error) {
     console.error('LCM: Error in button click:', error);
     showNotification('Error processing post', 'error');
