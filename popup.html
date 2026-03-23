@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Comment Master</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>LinkedIn Comment Master</h1>
+            <button id="settingsBtn" class="settings-btn" aria-label="Settings" title="Settings">⚙️</button>
+        </div>
+
+        <!-- Setup State -->
+        <div id="setupView" class="view">
+            <div class="setup-content">
+                <p class="setup-subtitle">Get started by adding your API key</p>
+
+                <div class="form-group">
+                    <label for="llmSelect">LLM Provider:</label>
+                    <select id="llmSelect">
+                        <option value="GEMINI">Gemini (Free)</option>
+                        <option value="OPENAI">OpenAI (Paid)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="apiKeyInput">API Key:</label>
+                    <input
+                        type="password"
+                        id="apiKeyInput"
+                        placeholder="Enter your API key"
+                        autocomplete="off"
+                    >
+                    <small class="help-text" id="helpText">
+                        Get a free Gemini API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a>
+                    </small>
+                </div>
+
+                <button id="saveApiKeyBtn" class="btn btn-primary">Save API Key</button>
+
+                <p class="info-text">
+                    <strong>Free Tier:</strong> Gemini offers 60 requests/minute for free. Switch to OpenAI if you need higher limits.
+                </p>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingView" class="view hidden">
+            <div class="loading-container">
+                <div class="spinner"></div>
+                <p>Generating personalized comments...</p>
+                <small>This usually takes 5-10 seconds</small>
+            </div>
+        </div>
+
+        <!-- Results State -->
+        <div id="resultsView" class="view hidden">
+            <div class="results-container">
+                <div id="commentsContainer" class="comments-list"></div>
+
+                <div class="actions">
+                    <button id="regenerateBtn" class="btn btn-secondary">🔄 Generate Again</button>
+                    <button id="backToPostBtn" class="btn btn-secondary">← Back to Post</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorView" class="view hidden">
+            <div class="error-container">
+                <div class="error-icon">❌</div>
+                <h2>Something went wrong</h2>
+                <p id="errorMessage"></p>
+                <div class="error-actions">
+                    <button id="retryBtn" class="btn btn-primary">Try Again</button>
+                    <button id="goToSettingsBtn" class="btn btn-secondary">Check Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button id="closeSettingsBtn" class="close-btn">×</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="settingsLlmSelect">LLM Provider:</label>
+                        <select id="settingsLlmSelect">
+                            <option value="GEMINI">Gemini (Free)</option>
+                            <option value="OPENAI">OpenAI (Paid)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="settingsApiKeyInput">API Key:</label>
+                        <input
+                            type="password"
+                            id="settingsApiKeyInput"
+                            placeholder="Enter your API key"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <button id="updateSettingsBtn" class="btn btn-primary">Update Settings</button>
+                    <button id="clearSettingsBtn" class="btn btn-danger">Clear Saved Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay for modal -->
+        <div id="modalOverlay" class="modal-overlay hidden"></div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

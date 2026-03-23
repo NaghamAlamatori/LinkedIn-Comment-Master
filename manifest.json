@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Comment Master",
+  "version": "1.0.0",
+  "description": "Generate high-quality LinkedIn comments using AI",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.linkedin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["config.js", "content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LinkedIn Comment Master"
+  },
+  "icons": {
+    "16": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect fill='%230A66C2' width='16' height='16'/><text x='8' y='12' font-size='10' fill='white' text-anchor='middle' font-weight='bold'>CM</text></svg>",
+    "48": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect fill='%230A66C2' width='48' height='48'/><text x='24' y='33' font-size='24' fill='white' text-anchor='middle' font-weight='bold'>CM</text></svg>",
+    "128": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect fill='%230A66C2' width='128' height='128'/><text x='64' y='88' font-size='64' fill='white' text-anchor='middle' font-weight='bold'>CM</text></svg>"
+  }
+}
